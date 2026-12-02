@@ -9,6 +9,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports: ['27017:27017']
     strategy:
       matrix:
         python-version: ['3.9', '3.10', '3.11', '3.12']

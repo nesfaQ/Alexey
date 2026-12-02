@@ -74,6 +74,21 @@ coverage report --show-missing --fail-under=70
 [`testing_metrics.md`](docs/testing_metrics.md),
 [`testing_methods.md`](docs/testing_methods.md).
 
+## Хранилище и веб-интерфейс (ЛР №5)
+
+Вариант 4, высокий уровень: MongoDB + PyMongo + Flask, REST CRUD,
+аналитика NumPy, миграции, реляционный экспорт SQLite и автоматические тесты.
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/manage_database.py seed
+python -m src.webapp
+```
+
+Предварительно запустите MongoDB на `127.0.0.1:27017`.
+Откройте http://127.0.0.1:5005.
+Полная инструкция, схема и API: [docs/database.md](docs/database.md).
+
 ## Организация разработки
 
 Готовая версия хранится в `main`, текущая разработка выполняется в

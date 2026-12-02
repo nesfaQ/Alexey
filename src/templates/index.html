@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Матрица · лабораторная №5</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header><span class="logo">M<span> / </span>LAB</span><span>ХРАНИЛИЩЕ ДАННЫХ / ЛР 05</span><span id="health">Подключение…</span></header>
+<main>
+  <div class="intro"><div><p class="eyebrow">ВАРИАНТ 04 · БОЦМАН А. А. · Т9-ИП-25-2</p><h1>Матрица. Данные. Результат.</h1><p>Перестановка строк с глобальными экстремумами и объяснимая аналитика.</p></div><span class="badge">MongoDB + Flask + NumPy</span></div>
+  <div class="workspace">
+    <section class="card"><h2>01 / Исходные данные</h2>
+      <form id="form"><label for="title">Название расчёта</label><input id="title" maxlength="120" required value="Контрольная матрица 3×2">
+      <label for="matrix">Матрица: строка — новая строка, числа — через пробел</label><textarea id="matrix" rows="6" required spellcheck="false">4.5 -8
+1 12
+3 6</textarea>
+      <p class="hint" id="hint">Можно использовать десятичную точку или запятую.</p>
+      <label for="note">Примечание</label><input id="note" maxlength="1000" placeholder="Необязательное описание">
+      <button type="submit" id="submit">Рассчитать и сохранить →</button><button type="button" class="secondary" id="reset">Новый расчёт</button></form>
+      <p role="status" id="status">Готово к работе</p>
+    </section>
+    <section class="card"><h2>02 / Результат и рекомендации</h2><div id="result"><p class="placeholder">Выберите запись из истории или выполните расчёт.</p></div></section>
+  </div>
+  <section class="card history"><div class="section-head"><h2>03 / История вычислений</h2><span id="count"></span></div>
+    <div class="filters"><input id="search" aria-label="Поиск по названию" placeholder="Поиск по названию…"><select id="sort" aria-label="Сортировка"><option value="created_at">Сначала новые</option><option value="title">По названию</option><option value="analysis.mean">По среднему значению</option></select><select id="precision" aria-label="Точность"><option value="2">2 знака после запятой</option><option value="4">4 знака после запятой</option><option value="6">6 знаков после запятой</option></select></div>
+    <div class="table-scroll"><table><thead><tr><th>Название</th><th>Размер</th><th>Среднее</th><th>Создано</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="hint">Показаны последние 100 записей. Поиск выполняется по загруженным данным. Сортировка и точность запоминаются в этом браузере.</p>
+  </section>
+</main><footer>Сквозной проект ЛР №1–5 <span>Документное хранилище · схема v2 · REST API</span></footer>
+</body></html>

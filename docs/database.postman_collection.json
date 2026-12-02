@@ -1,0 +1,12 @@
+{
+  "info": {"name": "ЛР5 · Матрицы · CRUD", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://127.0.0.1:5005"},{"key":"jobId","value":""}],
+  "item": [
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/api/health"}},
+    {"name":"Create","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/jobs","body":{"mode":"raw","raw":"{\"title\":\"Postman\",\"matrix\":[[4.5,-8],[1,12],[3,6]]}"}},"event":[{"listen":"test","script":{"exec":["pm.test('Created', () => pm.response.to.have.status(201));","pm.collectionVariables.set('jobId', pm.response.json()._id);"]}}]},
+    {"name":"List sorted","request":{"method":"GET","url":"{{baseUrl}}/api/jobs?sort=analysis.mean&direction=asc"}},
+    {"name":"Read","request":{"method":"GET","url":"{{baseUrl}}/api/jobs/{{jobId}}"}},
+    {"name":"Update","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/jobs/{{jobId}}","body":{"mode":"raw","raw":"{\"title\":\"Updated\",\"matrix\":[[0],[10]]}"}}},
+    {"name":"Delete","request":{"method":"DELETE","url":"{{baseUrl}}/api/jobs/{{jobId}}"}}
+  ]
+}
