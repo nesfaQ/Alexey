@@ -1,0 +1,4 @@
+Flask==3.1.0
+pymongo==4.11.3
+numpy==1.26.4; python_version < '3.13'
+numpy==2.2.4; python_version >= '3.13'
