@@ -95,3 +95,9 @@ python -m src.webapp
 `develop`. Перед слиянием изменения проходят автоматическую проверку.
 
 Боцман Алексей Андреевич, Т9-ИП-25-2.
+# Лабораторная работа №6 — экспертная система
+
+Вариант 4, способ 2 (сквозной проект матриц), высокий уровень.
+Запуск без дополнительных библиотек: `python expert_system.py`.
+Документация: [docs/expert_system.md](docs/expert_system.md).
+Проверки: `python -m unittest discover -s tests -p test_expert_system.py -v`.

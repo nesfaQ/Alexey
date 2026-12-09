@@ -1,0 +1,13 @@
+[
+  {"id":"R01","priority":100,"when":[{"field":"same_row","op":"eq","value":false}],"set":{"decision":"swap"},"message":""},
+  {"id":"R02","priority":100,"when":[{"field":"same_row","op":"eq","value":true}],"set":{"decision":"keep"},"message":""},
+  {"id":"R03","priority":90,"when":[{"field":"decision","op":"eq","value":"swap"}],"set":{},"message":"Поменяйте строки {min_row} и {max_row}; поиск экстремумов — один проход O(n·m)."},
+  {"id":"R04","priority":90,"when":[{"field":"decision","op":"eq","value":"keep"}],"set":{},"message":"Экстремумы в одной строке {min_row}: перестановка не требуется."},
+  {"id":"R05","priority":80,"when":[{"field":"rows","op":"eq","value":1}],"set":{},"message":"Одна строка: сохраните исходную матрицу."},
+  {"id":"R06","priority":75,"when":[{"field":"constant","op":"eq","value":true}],"set":{},"message":"Все элементы равны: любое перемещение строк не изменит значения."},
+  {"id":"R07","priority":70,"when":[{"field":"repeated_extrema","op":"eq","value":true}],"set":{},"message":"Экстремум повторяется: используйте первое вхождение при обходе по строкам."},
+  {"id":"R08","priority":60,"when":[{"field":"has_fraction","op":"eq","value":true}],"set":{},"message":"Есть дробные значения: не округляйте элементы до поиска экстремумов."},
+  {"id":"R09","priority":50,"when":[{"field":"size","op":"gt","value":1000}],"set":{},"message":"Более 1000 элементов: выводите результат в файл, не печатайте всю матрицу."},
+  {"id":"R10","priority":40,"when":[{"field":"has_negative","op":"eq","value":true}],"set":{},"message":"Есть отрицательные элементы: сравнивайте значения со знаком, а не их модули."},
+  {"id":"R11","priority":30,"when":[{"field":"has_fraction","op":"eq","value":false}],"set":{},"message":"Значения целочисленные: для отображения достаточно нуля знаков после запятой."}
+]
